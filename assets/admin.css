@@ -1,0 +1,141 @@
+/* Settings → Historylanes */
+
+.historylanes-settings__intro {
+	max-width: 720px;
+}
+
+.historylanes-settings__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 24px;
+	align-items: start;
+	margin-top: 16px;
+}
+
+.historylanes-settings__sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.historylanes-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 16px 20px;
+}
+
+.historylanes-card h2 {
+	margin: 0 0 8px;
+	font-size: 14px;
+}
+
+.historylanes-card p,
+.historylanes-card ul {
+	margin: 0 0 10px;
+}
+
+.historylanes-card > :last-child {
+	margin-bottom: 0;
+}
+
+/* CodeThem's logo green. Too light for text on white: use it for fills and borders only. */
+.historylanes-card--brand {
+	border-top: 4px solid #69fc00;
+	padding-top: 20px;
+}
+
+.historylanes-card--brand h2 {
+	font-size: 20px;
+	line-height: 1.25;
+	text-align: center;
+}
+
+.historylanes-card .historylanes-brand__eyebrow {
+	margin-bottom: 6px;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.historylanes-card .historylanes-brand__services {
+	display: grid;
+	gap: 12px;
+	margin: 16px 0 20px;
+}
+
+.historylanes-brand__services li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+	color: #50575e;
+	line-height: 1.4;
+}
+
+.historylanes-brand__services strong {
+	display: block;
+	color: #1d2327;
+}
+
+.historylanes-brand__services .dashicons {
+	flex: none;
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	padding: 8px;
+	border-radius: 8px;
+	background: #edffdf;
+	color: #2b6b00;
+	font-size: 20px;
+}
+
+.historylanes-brand__cta {
+	display: block;
+	padding: 12px 16px;
+	border-radius: 4px;
+	background: #69fc00;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
+}
+
+.historylanes-brand__cta:hover,
+.historylanes-brand__cta:active {
+	background: #1d2327;
+	color: #fff;
+}
+
+.historylanes-brand__cta:focus {
+	outline: 2px solid #1d2327;
+	outline-offset: 2px;
+	box-shadow: none;
+	color: #1d2327;
+}
+
+.historylanes-brand__cta:focus:hover {
+	color: #fff;
+}
+
+.historylanes-card .historylanes-brand__note {
+	margin: 10px 0 14px;
+	color: #50575e;
+	font-size: 12px;
+	text-align: center;
+}
+
+.historylanes-brand__links {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+}
+
+@media (max-width: 960px) {
+	.historylanes-settings__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

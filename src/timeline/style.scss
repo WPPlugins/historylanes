@@ -1,0 +1,48 @@
+/**
+ * Frontend styles for Historylanes
+ */
+
+.wp-block-historylanes-timeline {
+	position: relative;
+	background-color: var(--historylanes-background-color, transparent);
+	padding: 20px;
+
+	// Vertical Timeline
+	&.historylanes-orientation-vertical {
+		&::before {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 0;
+			bottom: 0;
+			width: 3px;
+			background-color: var(--historylanes-line-color, var(--historylanes-default-line-color, #3858e9));
+			transform: translateX(-50%);
+			z-index: 0;
+		}
+
+		> .wp-block-historylanes-timeline-item {
+			margin-bottom: var(--historylanes-item-spacing, 40px);
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	// Horizontal Timeline
+	&.historylanes-orientation-horizontal {
+		display: flex;
+		overflow-x: auto;
+		padding-bottom: 30px;
+
+		> .wp-block-historylanes-timeline-item {
+			flex-shrink: 0;
+			margin-right: var(--historylanes-item-spacing, 40px);
+
+			&:last-child {
+				margin-right: 0;
+			}
+		}
+	}
+}

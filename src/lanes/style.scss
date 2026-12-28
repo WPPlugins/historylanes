@@ -1,0 +1,153 @@
+/**
+ * Lanes: the branching layout.
+ *
+ * Rows are items. The rail (drawn by includes/lanes.php, or Rail.js in the
+ * editor) fills the left of each item and reaches into the next item by the
+ * item spacing, so lines and curves join up across rows. Every marker sits at
+ * the top of its row, so "marker height" is the same in every row.
+ */
+
+.wp-block-historylanes-timeline.historylanes-has-lanes {
+	--historylanes-lane-gap: 40px;
+	--historylanes-lane-marker: 32px;
+	--historylanes-lane-rail: calc(var(--historylanes-lane-count, 2) * var(--historylanes-lane-gap));
+
+	// Doubled class: beats themes' and the editor's default block margins, which would break the lines.
+	.wp-block-historylanes-timeline-item.wp-block-historylanes-timeline-item {
+		--historylanes-icon-size: var(--historylanes-lane-marker);
+		display: block;
+		position: relative;
+		width: auto;
+		margin: 0 0 var(--historylanes-item-spacing, 40px);
+		padding: 0 0 0 calc(var(--historylanes-lane-rail) + 14px);
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		.historylanes-item-icon {
+			position: absolute;
+			top: 0;
+			left: calc(var(--historylanes-lane, 0) * var(--historylanes-lane-gap) + (var(--historylanes-lane-gap) - var(--historylanes-icon-size)) / 2);
+			margin: 0;
+			background-color: var(--historylanes-item-icon-bg-color, var(--historylanes-lane-color, #3858e9));
+
+			.historylanes-item-svg {
+				width: 60%;
+				height: 60%;
+			}
+
+			.historylanes-item-emoji {
+				font-size: calc(var(--historylanes-icon-size) * 0.55);
+			}
+		}
+
+		.historylanes-item-card {
+			margin: 0;
+		}
+	}
+
+	.historylanes-rail {
+		position: absolute;
+		top: 0;
+		left: 0;
+		bottom: calc(-1 * var(--historylanes-item-spacing, 40px));
+		width: var(--historylanes-lane-rail);
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.historylanes-rail__line {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--historylanes-lane) * var(--historylanes-lane-gap) + var(--historylanes-lane-gap) / 2);
+		width: 3px;
+		margin-left: -1.5px;
+		background-color: var(--historylanes-lane-color);
+
+		&.is-from-marker {
+			top: calc(var(--historylanes-icon-size) / 2);
+		}
+
+		&.is-to-marker {
+			bottom: auto;
+			height: calc(var(--historylanes-icon-size) / 2);
+		}
+	}
+
+	// From this row's marker height to the next row's marker: one rail height down.
+	.historylanes-rail__curve {
+		position: absolute;
+		top: calc(var(--historylanes-icon-size) / 2);
+		left: calc(var(--historylanes-curve-start) * var(--historylanes-lane-gap) + var(--historylanes-lane-gap) / 2);
+		width: calc(var(--historylanes-curve-span) * var(--historylanes-lane-gap));
+		height: 100%;
+		overflow: visible;
+		fill: none;
+		stroke: var(--historylanes-lane-color);
+		stroke-width: 3px;
+		stroke-linecap: round;
+
+		path {
+			vector-effect: non-scaling-stroke;
+		}
+	}
+
+	.historylanes-item-lane {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		max-width: 100%;
+		margin: 0 8px 6px 0;
+		padding: 1px 8px 1px 7px;
+		border-radius: 999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.5;
+		vertical-align: middle;
+		color: #333;
+		color: color-mix(in srgb, var(--historylanes-lane-color) 62%, #000);
+		background-color: rgba(0, 0, 0, 0.05);
+		background-color: color-mix(in srgb, var(--historylanes-lane-color) 14%, transparent);
+
+		&::before {
+			content: '';
+			flex: none;
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background-color: var(--historylanes-lane-color);
+		}
+	}
+
+	// Lane label and date share a line.
+	.historylanes-item-lane:not(.historylanes-sr-only) + .historylanes-item-date {
+		display: inline-block;
+		vertical-align: middle;
+		margin-bottom: 6px;
+	}
+
+	@media (max-width: 600px) {
+		--historylanes-lane-gap: 28px;
+		--historylanes-lane-marker: 24px;
+		padding-left: 0;
+		padding-right: 0;
+
+		.wp-block-historylanes-timeline-item.wp-block-historylanes-timeline-item {
+			padding-left: calc(var(--historylanes-lane-rail) + 10px);
+		}
+	}
+}
+
+.historylanes-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

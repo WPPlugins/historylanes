@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "historylanes/timeline",
+  "version": "1.0.0",
+  "title": "Historylanes Timeline",
+  "category": "design",
+  "icon": "clock",
+  "description": "Create a beautiful vertical or horizontal timeline. By CodeThem.com.",
+  "keywords": [
+    "timeline",
+    "milestone",
+    "history",
+    "roadmap"
+  ],
+  "textdomain": "historylanes",
+  "attributes": {
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    "hoverEffect": {
+      "type": "string",
+      "enum": [
+        "none",
+        "lift",
+        "shadow",
+        "grow",
+        "outline"
+      ]
+    },
+    "lineColor": {
+      "type": "string"
+    },
+    "backgroundColor": {
+      "type": "string"
+    },
+    "itemSpacing": {
+      "type": "number",
+      "default": 40
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "showLaneLabels": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "providesContext": {
+    "historylanes/lanes": "lanes",
+    "historylanes/showLaneLabels": "showLaneLabels"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

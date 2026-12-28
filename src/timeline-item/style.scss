@@ -1,0 +1,276 @@
+/**
+ * Frontend styles for Timeline Item block
+ */
+
+.wp-block-historylanes-timeline-item {
+	--historylanes-icon-size: 50px;
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	z-index: 1;
+
+	.historylanes-item-icon {
+		position: relative;
+		width: var(--historylanes-icon-size);
+		height: var(--historylanes-icon-size);
+		border-radius: 50%;
+		background-color: var(--historylanes-item-icon-bg-color, var(--historylanes-default-icon-bg-color, #3858e9));
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		z-index: 2;
+
+		.historylanes-item-svg {
+			fill: none; // guard against theme-wide svg { fill } rules
+			color: var(--historylanes-item-icon-color, var(--historylanes-default-icon-color, #ffffff));
+			width: 28px;
+			height: 28px;
+			display: block;
+		}
+
+		.historylanes-item-emoji {
+			font-size: 28px;
+			line-height: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+
+	.historylanes-item-card {
+		background: var(--historylanes-item-card-bg-color, var(--historylanes-default-card-bg-color, #f9f9f9));
+		padding: 20px;
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		margin-left: 20px;
+		flex: 1;
+		min-width: 0;
+	}
+
+	.historylanes-item-date {
+		font-size: 0.875rem;
+		color: #666;
+		margin-bottom: 8px;
+		font-weight: 600;
+	}
+
+	.historylanes-item-title {
+		margin: 0 0 12px 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #1a1a1a;
+	}
+
+	.historylanes-item-image {
+		margin: 12px 0;
+
+		img {
+			width: 100%;
+			height: auto;
+			border-radius: 4px;
+			display: block;
+		}
+	}
+
+	.historylanes-item-description {
+		margin: 12px 0;
+		line-height: 1.6;
+		color: #333;
+		white-space: pre-wrap;
+		text-align: start;
+	}
+
+	.historylanes-item-link {
+		margin-top: 12px;
+
+		a {
+			color: var(--historylanes-default-link-color, #3858e9);
+			text-decoration: none;
+			font-weight: 600;
+			display: inline-flex;
+			align-items: center;
+
+			&:hover {
+				text-decoration: underline;
+			}
+
+			&::after {
+				content: '\2192';
+				margin-left: 6px;
+				transition: margin-left 0.2s ease;
+			}
+
+			&:hover::after {
+				margin-left: 10px;
+			}
+		}
+	}
+}
+
+// Card hover effects. The timeline gets a historylanes-hover-* class from its own
+// setting, or from Settings → Historylanes when it has none. :focus-within gives
+// keyboard users the same cue when they tab to the card's link.
+.wp-block-historylanes-timeline {
+	&.historylanes-hover-lift,
+	&.historylanes-hover-shadow,
+	&.historylanes-hover-grow,
+	&.historylanes-hover-outline {
+		.historylanes-item-card {
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+		}
+	}
+
+	&.historylanes-hover-lift .wp-block-historylanes-timeline-item:is(:hover, :focus-within) .historylanes-item-card {
+		transform: translateY(-4px);
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+	}
+
+	&.historylanes-hover-shadow .wp-block-historylanes-timeline-item:is(:hover, :focus-within) .historylanes-item-card {
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+	}
+
+	&.historylanes-hover-grow .wp-block-historylanes-timeline-item:is(:hover, :focus-within) .historylanes-item-card {
+		transform: scale(1.02);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	}
+
+	// Ring in the item's own marker colour.
+	&.historylanes-hover-outline .wp-block-historylanes-timeline-item:is(:hover, :focus-within) .historylanes-item-card {
+		box-shadow:
+			0 0 0 2px var(--historylanes-item-icon-bg-color, var(--historylanes-default-icon-bg-color, #3858e9)),
+			0 2px 8px rgba(0, 0, 0, 0.1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wp-block-historylanes-timeline-item .historylanes-item-card {
+			transition: none !important;
+			transform: none !important;
+		}
+	}
+}
+
+// Vertical Timeline - alternating layout, icons centred on the middle line.
+// Each item fills half the timeline; the icon sits on the half that touches the
+// line and is pulled over it by half its width, so its centre lands on the line.
+.historylanes-orientation-vertical {
+	.wp-block-historylanes-timeline-item {
+		width: 50%;
+		box-sizing: border-box;
+		padding: 0;
+		// Left column: card first, icon on the right edge (at the line).
+		flex-direction: row-reverse;
+
+		.historylanes-item-icon {
+			margin-right: calc(var(--historylanes-icon-size) / -2);
+		}
+
+		.historylanes-item-card {
+			margin-left: 0;
+			margin-right: 20px;
+		}
+
+		// Right column: icon on the left edge (at the line), card after it.
+		&:nth-child(even) {
+			margin-left: auto;
+			flex-direction: row;
+
+			.historylanes-item-icon {
+				margin-right: 0;
+				margin-left: calc(var(--historylanes-icon-size) / -2);
+			}
+
+			.historylanes-item-card {
+				margin-right: 0;
+				margin-left: 20px;
+			}
+		}
+	}
+}
+
+// Horizontal Timeline
+.historylanes-orientation-horizontal {
+	.wp-block-historylanes-timeline-item {
+		flex-direction: column;
+		align-items: center;
+		width: 300px;
+
+		// Each item draws its own piece of the line through its icon's centre, so
+		// it stays centred with any block padding and follows sideways scrolling.
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: calc(-1 * var(--historylanes-item-spacing, 40px));
+			top: calc(var(--historylanes-icon-size) / 2);
+			height: 3px;
+			background-color: var(--historylanes-line-color, var(--historylanes-default-line-color, #3858e9));
+			transform: translateY(-50%);
+		}
+
+		&:last-child::before {
+			right: 0;
+		}
+
+		.historylanes-item-icon {
+			margin-bottom: 20px;
+		}
+
+		.historylanes-item-card {
+			margin-left: 0;
+			width: 100%;
+			box-sizing: border-box; // keep the padding inside the item, or it eats the spacing
+		}
+	}
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+	// Single column: icons on the left. The shared centre line is hidden and
+	// each item draws its own segment through its icon's centre, so the line
+	// stays aligned whatever padding the block has.
+	.historylanes-orientation-vertical {
+		&::before {
+			display: none;
+		}
+
+		.wp-block-historylanes-timeline-item,
+		.wp-block-historylanes-timeline-item:nth-child(even) {
+			width: 100%;
+			margin-left: 0;
+			flex-direction: row;
+
+			&::before {
+				content: '';
+				position: absolute;
+				left: calc(var(--historylanes-icon-size) / 2);
+				top: 0;
+				bottom: calc(-1 * var(--historylanes-item-spacing, 40px));
+				width: 3px;
+				background-color: var(--historylanes-line-color, var(--historylanes-default-line-color, #3858e9));
+				transform: translateX(-50%);
+				z-index: 0;
+			}
+
+			&:last-child::before {
+				bottom: 0;
+			}
+
+			.historylanes-item-icon {
+				margin-left: 0;
+				margin-right: 0;
+			}
+
+			.historylanes-item-card {
+				margin-left: 20px;
+				margin-right: 0;
+			}
+		}
+	}
+
+	.historylanes-orientation-horizontal {
+		.wp-block-historylanes-timeline-item {
+			width: 250px;
+		}
+	}
+}
